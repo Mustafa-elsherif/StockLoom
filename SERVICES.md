@@ -1,0 +1,19 @@
+# Inventory planning pilot
+
+**Paid custom engineering by [Mustafa ElSherif](https://github.com/Mustafa-elsherif)**
+
+For independent shops and warehouse teams.
+
+[Try the demo](https://mustafa-elsherif.github.io/StockLoom/) · [Request a quote](https://github.com/Mustafa-elsherif/StockLoom/issues/new?template=pilot.yml)
+
+## What you get
+
+Map one CSV export, compare replenishment policies and return a prioritized review sheet with a forecast error report.
+
+## Scoping
+
+One catalog, weekly sales history, current stock and a replenishment horizon. Share sample files only after agreeing on a private channel, data handling and scope. The first step is a short brief to agree on a measurable acceptance test. Pricing and delivery are quoted per project before work begins.
+
+Includes decision support only. Automated orders, ERP write access, accounting and guaranteed savings are excluded.
+
+The public software is free under MIT. The fee covers integration, testing and handover. GitHub issues are public. Never post customer records, contact information, credentials or attachments.
