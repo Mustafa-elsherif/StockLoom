@@ -1,5 +1,7 @@
 # StockLoom
 
+[DuckDB warehouse and 10M-row scale check](warehouse/README.md)
+
 [Open demo](https://mustafa-elsherif.github.io/StockLoom/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/StockLoom/releases) · [Tests](https://github.com/Mustafa-elsherif/StockLoom/actions)
 
 [Benchmark](web/results.json) · [Security](SECURITY.md)
