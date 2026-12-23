@@ -5,3 +5,54 @@
 An inventory review tool for weekly sales histories. Compare five forecasters, choose a replenishment horizon and export a suggested order sheet for human review.
 
 Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only weekly quantities by stock code are included. Sample inventory levels are simulated. Code by Mustafa ElSherif under MIT.
+
+## Two ways to use StockLoom
+
+**[Open the planner](https://mustafa-elsherif.github.io/StockLoom/)** to load the demo or a local CSV. Pick a horizon of one to four weeks, edit stock levels and export a review sheet. All calculations run in the tab. The export contains all SKUs, even when search is active.
+
+**Connect a local MCP client** to review suggestions programmatically. The server uses the same JavaScript functions as the browser. It reads a fixed `inventory.csv` beside the script when present, otherwise it labels results as demo data. The tools expose inventory summaries to your MCP client. Review its privacy settings before loading business records.
+
+| Tool | Arguments | Returns |
+| --- | --- | --- |
+| priority_orders | weeks, percentile, limit | Up to 50 items by proposed quantity |
+| inspect_item | sku, weeks | An item's forecast at the 50th, 80th and 95th residual percentiles |
+
+## Bring weekly sales
+
+Download the [template](web/example.csv). Use the exact header. Each item needs 32–104 weekly quantities separated by spaces, oldest first. Include zero for a known zero-sales week. Resolve missing records before importing. Use non-negative integer counts and compact alphanumeric stock codes. Maximum size is 2 MB or 1,000 rows. No customer fields are needed.
+
+The selector estimates mean absolute error across 16 historical origins for the chosen horizon. It compares last week, four- and twelve-week means, an eight-week median and Croston with SBA correction for intermittent demand. The proposed order is the positive part of projected demand plus a non-negative error buffer minus available stock, rounded up. Overlapping windows and a small error sample limit uncertainty estimates.
+
+## Benchmark
+
+| Method | MAE in units | WAPE |
+| --- | ---: | ---: |
+| Last week | 209.46 | 68.06% |
+| Four-week mean | 174.49 | 56.70% |
+| Twelve-week mean | 166.21 | 54.01% |
+| Eight-week median | **157.77** | **51.27%** |
+| Croston SBA | 174.94 | 56.85% |
+| Adaptive method | 161.36 | 52.43% |
+
+The adaptive strategy improves over the last observed week but trails the fixed median. These errors are substantial. Review every suggestion. There is no supplier integration or automatic purchasing.
+
+The [pipeline](prepare.py) reads 541,909 records, keeps 498,251 qualifying lines and groups 52 complete weeks starting December 6, 2010. It excludes canceled transactions, free lines and nonstandard codes. The 100 products were selected on volume in the first 32 weeks. Backtests at weeks 33–52 use only earlier observations. The data represents sales, which can understate underlying demand during stockouts.
+
+## Run from source
+
+Python 3.12, Node.js 24. Use a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python prepare.py
+node evaluate.mjs
+node --test
+python -m unittest discover -s tests -v
+python -m http.server 8080 --directory web --bind 127.0.0.1
+```
+
+The two data preparation commands are optional. To connect MCP, set the absolute paths in this client configuration. No HTTP listener is required for the tools.
+
+```json
+{"mcpServers":{"stockloom":{"command":"/path/to/.venv/bin/python","args":["/path/to/StockLoom/server.py"]}}}
+```
