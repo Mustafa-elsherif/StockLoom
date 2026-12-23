@@ -16,3 +16,7 @@ node_modules/
 *.pyz.sha256
 local-input/
 inventory.csv
+
+*.duckdb*
+*.parquet
+*.csv.tmp
