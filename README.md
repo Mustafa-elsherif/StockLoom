@@ -1,10 +1,14 @@
 # StockLoom
 
-[Custom retail pilot](SERVICES.md) · [Benchmark](web/results.json) · [Security](SECURITY.md)
+[Open demo](https://mustafa-elsherif.github.io/StockLoom/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/StockLoom/releases) · [Tests](https://github.com/Mustafa-elsherif/StockLoom/actions)
+
+[Benchmark](web/results.json) · [Security](SECURITY.md)
 
 An inventory review tool for weekly sales histories. Compare five forecasters, choose a replenishment horizon and export a suggested order sheet for human review.
 
 Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only weekly quantities by stock code are included. Sample inventory levels are simulated. Code by Mustafa ElSherif under MIT.
+
+![One-week demand error](docs/results.svg)
 
 ## Two ways to use StockLoom
 
@@ -56,3 +60,7 @@ The two data preparation commands are optional. To connect MCP, set the absolute
 ```json
 {"mcpServers":{"stockloom":{"command":"/path/to/.venv/bin/python","args":["/path/to/StockLoom/server.py"]}}}
 ```
+
+## Browser checks
+
+CI runs the main interaction at 390 × 844 and 1366 × 900 before deployment. To reproduce locally, install Playwright 1.56.0 and Google Chrome, then run `python tests/browser_smoke.py`. Set `CHROME_BIN` if Chrome is outside your PATH.
