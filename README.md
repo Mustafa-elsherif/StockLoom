@@ -31,6 +31,8 @@ The selector estimates mean absolute error across 16 historical origins for the 
 
 ## Benchmark
 
+![A plain median is hard to beat. Mean absolute error in units. Shorter is better.](docs/diagrams/results.webp)
+
 | Method | MAE in units | WAPE |
 | --- | ---: | ---: |
 | Last week | 209.46 | 68.06% |
@@ -43,6 +45,10 @@ The selector estimates mean absolute error across 16 historical origins for the 
 The adaptive strategy improves over the last observed week but trails the fixed median. These errors are substantial. Review every suggestion. There is no supplier integration or automatic purchasing.
 
 The [pipeline](prepare.py) reads 541,909 records, keeps 498,251 qualifying lines and groups 52 complete weeks starting December 6, 2010. It excludes canceled transactions, free lines and nonstandard codes. The 100 products were selected on volume in the first 32 weeks. Backtests at weeks 33–52 use only earlier observations. The data represents sales, which can understate underlying demand during stockouts.
+
+## How it works
+
+![How it works. Weekly sales: By stock code, from a CSV that stays in the tab. Five forecasters: And one that picks among them. Backtest: Each is judged on weeks it had not seen. Buffer: From how wrong it was before. Order sheet: For a person to review.](docs/diagrams/how-it-works.webp)
 
 ## Run from source
 
