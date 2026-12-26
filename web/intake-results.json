@@ -1,0 +1,62 @@
+[
+  {
+    "share": 25,
+    "used": 215431,
+    "sales": 615482,
+    "priority": 208469,
+    "proportional": 199032,
+    "change": 9437,
+    "wins": 19,
+    "losses": 1,
+    "shortPriority": 1741,
+    "shortProportional": 1685
+  },
+  {
+    "share": 50,
+    "used": 430871,
+    "sales": 615482,
+    "priority": 363818,
+    "proportional": 350944,
+    "change": 12874,
+    "wins": 18,
+    "losses": 2,
+    "shortPriority": 1136,
+    "shortProportional": 1207
+  },
+  {
+    "share": 75,
+    "used": 646305,
+    "sales": 615482,
+    "priority": 452133,
+    "proportional": 444659,
+    "change": 7474,
+    "wins": 18,
+    "losses": 2,
+    "shortPriority": 715,
+    "shortProportional": 755
+  },
+  {
+    "share": 90,
+    "used": 775565,
+    "sales": 615482,
+    "priority": 485995,
+    "proportional": 482145,
+    "change": 3850,
+    "wins": 16,
+    "losses": 4,
+    "shortPriority": 548,
+    "shortProportional": 581
+  },
+  {
+    "share": 100,
+    "used": 861749,
+    "sales": 615482,
+    "priority": 501386,
+    "proportional": 501386,
+    "change": 0,
+    "wins": 0,
+    "losses": 0,
+    "shortPriority": 475,
+    "shortProportional": 475
+  }
+]
