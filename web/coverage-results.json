@@ -1,0 +1,52 @@
+[
+  {
+    "percent": 25,
+    "capacity": 215431,
+    "unitsMatched": 208469,
+    "linesMatched": 166270,
+    "proRataMatched": 199032,
+    "unitsShort": 1741,
+    "linesShort": 1262,
+    "proRataShort": 1685
+  },
+  {
+    "percent": 50,
+    "capacity": 430871,
+    "unitsMatched": 363818,
+    "linesMatched": 312278,
+    "proRataMatched": 350944,
+    "unitsShort": 1136,
+    "linesShort": 887,
+    "proRataShort": 1207
+  },
+  {
+    "percent": 75,
+    "capacity": 646305,
+    "unitsMatched": 452133,
+    "linesMatched": 433859,
+    "proRataMatched": 444659,
+    "unitsShort": 715,
+    "linesShort": 614,
+    "proRataShort": 755
+  },
+  {
+    "percent": 90,
+    "capacity": 775565,
+    "unitsMatched": 485995,
+    "linesMatched": 484209,
+    "proRataMatched": 482145,
+    "unitsShort": 548,
+    "linesShort": 512,
+    "proRataShort": 581
+  },
+  {
+    "percent": 100,
+    "capacity": 861749,
+    "unitsMatched": 501386,
+    "linesMatched": 501386,
+    "proRataMatched": 501386,
+    "unitsShort": 475,
+    "linesShort": 475,
+    "proRataShort": 475
+  }
+]

@@ -27,6 +27,8 @@ def package():
     page = read("intake.html")
     core = read("core.mjs").replace("export ", "")
     intake = read("intake.mjs").replace("export ", "")
+    coverage = read("coverage.mjs").replace("export ", "")
+    intake = coverage + "\n" + "\n".join(line for line in intake.splitlines() if not line.startswith("import "))
     ui = read("receiving.mjs")
     ui = "\n".join(line for line in ui.splitlines() if not line.startswith("import "))
     sample = read("sample.json").strip()
