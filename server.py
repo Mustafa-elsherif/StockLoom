@@ -59,5 +59,24 @@ def receiving_plan(capacity: StrictInt, objective: Literal['units', 'lines'] = '
     return invoke(operation='receiving', capacity=capacity, objective=objective, limit=limit)
 
 
+
+@mcp.tool(annotations=READ)
+def audit_stockouts(source: Literal['demo', 'local'] = 'demo',
+                    signal: Literal['km', 'median'] = 'km',
+                    percent: StrictInt = 100, lead: StrictInt = 1, pack: StrictInt = 12,
+                    rule: Literal['proportional', 'volume', 'lines'] = 'proportional') -> dict[str, object]:
+    """Compare a demand estimate with sales alone, then cap dispatches at baseline levels.
+    Returns aggregate simulated counts only, including whether weekly receipts match.
+    Use demo unless a trusted operator explicitly requested a local audit.
+    Percent of past weekly volume: 50/75/100/125/150. Lead: 0/1/2 weeks. Pack: 1/6/12 units.
+    """
+    if source == 'local' and os.environ.get('STOCKLOOM_ALLOW_SHELF_FILE') != '1':
+        raise ValueError('Local shelf audits are disabled by the operator.')
+    if percent not in (50, 75, 100, 125, 150) or lead not in (0, 1, 2) or pack not in (1, 6, 12):
+        raise ValueError('Unsupported capacity, lead time or pack size.')
+    return invoke(operation='audit', source=source, signal=signal, percent=percent,
+                  lead=lead, pack=pack, rule=rule)
+
+
 if __name__ == '__main__':
     mcp.run(transport='stdio')

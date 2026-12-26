@@ -59,13 +59,18 @@ Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33),
 
 **[Open the planner](https://mustafa-elsherif.github.io/StockLoom/)** to load the demo or a local CSV. Pick a horizon of one to four weeks, edit stock levels and export a review sheet. All calculations run in the tab. The export contains all SKUs, even when search is active.
 
-**Connect a local MCP client** to review suggestions programmatically. The server uses the same JavaScript functions as the browser. It reads a fixed `inventory.csv` beside the script when present, otherwise it labels results as demo data. The tools expose inventory summaries to your MCP client. Review its privacy settings before loading business records.
+**Connect a local MCP client** to review suggestions programmatically. The server uses the same JavaScript functions as the browser. The planning tools read a fixed `inventory.csv` beside the script when present, otherwise they label results as demo data. The stockout audit uses a separate, explicit input policy. The tools expose inventory summaries to your MCP client. Review its privacy settings before loading business records.
 
 | Tool | Arguments | Returns |
 | --- | --- | --- |
 | priority_orders | weeks, percentile, limit | Up to 50 items by proposed quantity |
 | inspect_item | sku, weeks | An item's forecast at the 50th, 80th and 95th residual percentiles |
 | receiving_plan | capacity, objective, limit | One-week intake under an absolute unit cap. Totals only unless item details are requested. |
+| audit_stockouts | source, signal, percent, lead, pack, rule | Aggregate counts from a paired replay. Defaults to the 500-product public sample. |
+
+Call `audit_stockouts` with `{}` to reproduce both headline comparisons. Inspect `weeklyReceiptsMatch` before interpreting `filledDelta.salesLimits`. The audit never returns product codes or individual weekly observations.
+
+For a local audit with an authorized client, place a two-column historical file named `shelf-history.csv` beside the server, set `STOCKLOOM_ALLOW_SHELF_FILE=1` in that server's environment and explicitly request `{"source":"local","signal":"median","percent":100,"lead":1,"pack":12,"rule":"proportional"}`. Remove the file and restart without the opt-in to disable access. The default call always uses public data.
 
 For example, call `receiving_plan` with `{"capacity":1000,"objective":"lines","limit":0}`. Use `units` to prioritize volume or `lines` to prioritize whole weekly item requirements. The limit controls the number of changed SKUs returned, from 0 to 50. It does not affect the allocation. The response omits on-hand quantities and histories. Item IDs and quantities are still business data. Only opt into details with permission.
 

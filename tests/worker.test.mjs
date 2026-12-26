@@ -47,3 +47,34 @@ test('no fallback on malformed, oversized or linked inventory',t=>{
   writeFileSync(join(cwd,'alternate.csv'),original);
   assert.notEqual(worker(cwd,{}).status,0);
 });
+
+test('audit uses a separate fixed history, rejects unsafe files and only returns aggregates',t=>{
+  const cwd=mkdtempSync(join(tmpdir(),'stockloom-audit-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  writeFileSync(join(cwd,'inventory.csv'),original);
+  const path=join(cwd,'shelf-history.csv');
+  const args={operation:'audit',source:'local',percent:100,lead:1,pack:12,rule:'proportional',signal:'km'};
+  const audit=(extra={})=>spawnSync(process.execPath,[resolve('worker.mjs')],{
+    cwd,input:JSON.stringify({...args,...extra}),encoding:'utf8',timeout:5000
+  });
+  const csv='sku,weekly_units\nPRIVATE_CODE,'+Array(52).fill(24).join(' ');
+  assert.notEqual(audit().status,0);
+  writeFileSync(path,csv);
+  const ok=audit();
+  assert.equal(ok.status,0);
+  assert(!ok.stdout.includes('PRIVATE_CODE'));
+  const body=JSON.parse(ok.stdout);
+  assert.equal(body.source,'local');
+  assert.equal(body.weeklyReceiptsMatch,true);
+  assert.equal(body.salesLimits.filled,384);
+  for(const extra of [{path:'abc'},{source:'arbitrary'},{signal:'logged'},{lead:3},{pack:2},{rule:'unknown'}]){
+    assert.notEqual(audit(extra).status,0);
+  }
+  for(const invalid of [csv.replace('PRIVATE_CODE','=fn'),csv+' '.repeat(200000)]){
+    writeFileSync(path,invalid);
+    assert.notEqual(audit().status,0);
+  }
+  rmSync(path);
+  symlinkSync('inventory.csv',path);
+  assert.notEqual(audit().status,0);
+});

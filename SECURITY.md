@@ -11,3 +11,9 @@ The receiving tool uses a fixed local file, a two-million-byte limit and a read-
 The study reads one local history file of at most 200,000 bytes, 200 products and exactly 52 bounded weekly integers per product. It rejects duplicate codes, unsupported characters and extra columns. Generated CSV reports contain only predefined labels and aggregate integers. The **CSV template** always uses public sample records. No imported history is added to the HTML package or sent to the MCP server.
 
 A weekly total may still identify a small shop or reveal sales patterns. Keep exported files private. Reset removes the active import from application state. Browser memory, disk downloads and extension access remain under the device owner's control. For sensitive reviews, use the self-contained copy on a trusted device. External credit links leave the application if followed.
+
+### MCP stockout audit
+
+The browser import and the server input are separate. The read-only audit uses public data by default even when a local file exists. Local mode requires operator opt-in via `STOCKLOOM_ALLOW_SHELF_FILE=1` and a tool call with `source` set to `local`. The MCP client cannot set the process environment or choose a path through these parameters. Anyone controlling a client with access to an enabled server can request summaries. Give that access only to trusted clients. Aggregate counts may expose individual activity for a very small catalog.
+
+Only a fixed regular file named `shelf-history.csv` beside the server is accepted. If the local file is missing, too large, a symlink or malformed, the request fails. The operator opt-in is a boundary for remote tool calls, not a filesystem sandbox against someone with local code execution privileges.
