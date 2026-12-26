@@ -22,6 +22,8 @@ At one week of lead time, 12 units per case, proportional cuts and 100% of histo
 
 [Study, data and limitations](docs/STOCKFLOW.md) · [Flexible results](web/stockflow.csv) · [Controlled results](web/dispatch.csv) · [Simulator](web/stockflow.mjs)
 
+[Open the executed paired-outcomes notebook](research/paired-outcomes.ipynb) to see when both objectives improve. With matched receipts the Kaplan–Meier rule covered more units **and** left fewer lines short in 57 of 675 settings. The simpler conditional median did so in 86. The notebook separates ties from strict wins and includes a chart by allocation rule.
+
 Try ranks 1–100, two weeks of transit, six units per case, full lines and 100% capacity. Select a bar to inspect one week's flow. The matched estimate loses 7,031 units over the full horizon in this setting.
 
 For a portable copy, run `python build_shelf.py` and open `StockLoom-Shelf.html`. The study accepts a separate history-only template with columns `sku,weekly_units`. Use 52 weekly quantities per product, up to 200 products and 200 KB. A current stock level would reveal information from the end of the replay. Leave it out. The export has three paths × 16 weeks and omits product identifiers.

@@ -81,3 +81,15 @@ node --test tests/stockflow.test.mjs tests/feedback.test.mjs
 Run `python build_shelf.py` for the standalone file. The browser uses the same allocator and estimator as the warehouse evaluator. Select a week on either chart to review opening stock, receipts, filled units and closing stock. The dataset selectors refer to sales ranks in the first 32 weeks. Export writes 48 rows of weekly aggregate counts, with no identifiers. Repeated settings should be analyzed separately.
 
 The empty-shelf photograph is [Raysonho @ Open Grid Scheduler / Scalable Grid Engine, Greater Toronto, March 2020](https://commons.wikimedia.org/wiki/File:EmptyShelvesNoFrillsCOVID19.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), resized for web delivery. It illustrates empty shelves and does not depict the retailer in the study. [IBM Plex Sans](../web/ibm-plex-sans-LICENSE.txt) is packaged locally.
+
+## Joint outcomes under the shipment control
+
+[Executed notebook](../research/paired-outcomes.ipynb). The question here is stricter than counting unit gains. Can the policy both cover more units and leave fewer item-weeks short? An exact tie on either outcome goes into the last column.
+
+| Allocation rule | Both improve | Only units improve | Only shortages improve | Both worse | Any tie |
+|---|---:|---:|---:|---:|---:|
+| Pro rata | 6 | 64 | 31 | 117 | 7 |
+| Case use | 28 | 178 | 3 | 9 | 7 |
+| Full lines | 23 | 2 | 187 | 11 | 2 |
+
+This comparison uses Kaplan–Meier against sales only. The simple conditional median improved both outcomes in 86 settings against the same baseline. These totals describe the selected grid, not probabilities for future retailers. Python 3.12, pandas 2.2.3, Matplotlib 3.10.8 and IPython were used to execute the notebook. A separate [standard library test](../tests/test_joint_outcomes.py) checks the outcome counts directly from the paired CSV.
