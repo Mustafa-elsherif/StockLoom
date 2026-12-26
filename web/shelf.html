@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StockLoom · The empty shelf test</title>
+<link rel="stylesheet" href="shelf.css">
+<script type="module" src="shelf.mjs"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span aria-hidden="true"></span>StockLoom</a>
+<nav><a href="#method">How it works</a><button id="save" disabled>Export weeks ↓</button></nav></header>
+<main>
+<div class="feature">
+<div class="copy"><strong>Inventory research &nbsp; / &nbsp; 16 weeks</strong>
+<h1>The empty shelf test</h1>
+<p>When a product sells out, sales stop telling you how much people wanted. Would estimating that demand help if the trucks brought exactly the same quantities?</p>
+</div>
+<figure><img src="shelves.jpg" alt="Nearly empty yellow storage racks at a Canadian supermarket">
+<figcaption><a href="#photo">Toronto area · Raysonho</a></figcaption></figure>
+</div>
+<div class="group"><h2>Delivery settings</h2><div class="actions">
+<button class="link" id="own" disabled>Import weekly sales</button>
+<button class="link" id="template" disabled>CSV template</button>
+<button class="link" id="reset" disabled>Reset</button>
+</div></div>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<fieldset id="params" disabled><legend>Scenario</legend>
+<label>Products<select id="group">
+<option value="sample">All 500 products</option><option value="1">Ranks 1–100</option><option value="101">Ranks 101–200</option>
+<option value="501">Ranks 501–600</option><option value="1501">Ranks 1,501–1,600</option><option value="2501">Ranks 2,501–2,600</option>
+</select></label>
+<label>Demand signal<select id="signal"><option value="km">Kaplan–Meier</option><option value="median">Simple median</option><option value="logged">Full demand log</option></select></label>
+<label>Truck limit<select id="percent"><option>50%</option><option>75%</option><option selected>100%</option><option>125%</option><option>150%</option></select></label>
+<label>Lead time<select id="lead"><option value="0">Same week</option><option value="1" selected>1 week</option><option value="2">2 weeks</option></select></label>
+<label>Case size<select id="pack"><option value="1">1 unit</option><option value="6">6 units</option><option value="12" selected>12 units</option></select></label>
+<label>Allocation<select id="rule"><option value="proportional">Pro rata</option><option value="volume">Case use</option><option value="lines">Full lines</option></select></label>
+</fieldset>
+<p id="info" role="status">Loading historical weekly counts…</p>
+<p id="alert" role="alert"></p>
+<div id="study" hidden>
+<section aria-labelledby="measure">
+<div class="group"><h2 id="measure">Change in units filled</h2>
+<span id="versus"></span></div>
+<div class="paired">
+<article><h3>Same truck capacity</h3><b id="flex" class="number"></b><p id="supply"></p><div class="plot" id="freePlot" role="group" aria-label="Weekly changes with flexible receipts"></div></article>
+<article><h3>Sales-only shipment limits</h3><b id="fixed" class="number"></b><p id="match"></p><div class="plot" id="fixedPlot" role="group" aria-label="Weekly changes under baseline limits"></div></article>
+</div>
+<div class="group" id="key"><span>Weekly change from sales only · weeks 37–52</span><span><i></i>More filled &nbsp; <i></i>Fewer filled</span></div>
+<p id="selectedWeek" aria-live="polite"></p>
+<p id="finding" aria-live="polite"></p>
+</section>
+<section class="ledger" aria-labelledby="compare">
+<div class="group"><h2 id="compare">Inventory ledger</h2>
+<label>Show <select id="week"><option value="all">All 16 weeks</option></select></label></div>
+<table aria-label="Observed volume and inventory by dispatch policy"><thead><tr><th scope="col">Measure</th><th scope="col">Sales only</th><th scope="col">Same capacity</th><th scope="col">Sales limits</th></tr></thead><tbody id="numbers"></tbody></table>
+<p id="balance"></p>
+</section>
+</div>
+<details id="method"><summary>How the experiment works</summary>
+<p>Weeks 1–32 set product ranks and the average number of units sold per week. A truck limit of 100% means that average rounded down to whole cases. Each group of 100 has its own truck. The app combines their results after simulating them separately.</p>
+<p>Weeks 33–36 build up inventory. In weeks 37–52 we receive due orders, calculate new orders before seeing sales and carry leftovers to next week. Unfilled demand disappears. No deliveries arrive after the study ends.</p>
+<p>Each product requests the seventh smallest of eight recent case requirements covering the lead time plus one week, after subtracting stock and pending arrivals. Pro rata scales all requests. Case use prioritizes packs that historical sales would have touched. Full lines favors complete requirements.</p>
+<p>Sales only records fulfilled units. An empty shelf gives a lower bound on demand. The simple median uses earlier counts at or above this bound. Kaplan–Meier adjusts for earlier empty shelves when estimating the median. Both use the preceding 32 observations and keep the sale if the estimate is unknown. A full demand log sees the recorded sales even if we could not fill them in the simulation.</p>
+<p>The second experiment caps each dispatch at the corresponding sales-only order. The store can request less. A short line is one product in one week with unfilled demand. A stock-unit-week is one unit carried at a weekly close.</p>
+<p>Recorded sales may already be constrained. Logistics are simulated. This experiment does not measure profit, real lost sales or future performance.</p>
+</details>
+<details><summary>Use your own sales safely</summary>
+<p>Use the CSV template with two columns, sku and weekly_units. Each row needs a unique product code and 52 space-separated weekly totals in order, oldest first. Use 1–200 products and counts of 0–999999. Maximum size 200 KB. Only use known zeros.</p>
+<p>Your history stays in memory in this tab. Reset clears the imported data. Exports include weekly totals without product codes. Those totals may still be sensitive. Keep them private. No orders are placed.</p>
+</details>
+<footer>
+<p>Data adapted from Daqing Chen, <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered and aggregated by product and week.</p>
+<p id="photo">Photo by <a href="https://commons.wikimedia.org/wiki/File:EmptyShelvesNoFrillsCOVID19.jpg">Raysonho @ Open Grid Scheduler / Scalable Grid Engine</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Greater Toronto, 2020. Illustrative photo from a different store.</p>
+<p>StockLoom · Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/StockLoom">Project</a></p></footer>
+</main></body>
+</html>

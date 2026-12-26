@@ -85,6 +85,63 @@ def exercise(page, width):
     assert not errors, errors
 
 
+
+def check_shelf(page, width):
+    errors = []
+    page.on('pageerror', lambda err: errors.append(str(err)))
+    page.set_default_timeout(15000)
+    page.wait_for_selector('#save:enabled')
+    assert page.inner_text('#flex') == '+32,879'
+    assert page.inner_text('#fixed') == '−311'
+    assert '43,044' in page.inner_text('#info')
+    assert page.locator('figure img').evaluate('n => n.naturalWidth > 0')
+    assert page.evaluate('document.documentElement.scrollWidth') <= width
+    page.locator('#fixedPlot button').nth(5).click()
+    assert 'Week 42' in page.inner_text('#selectedWeek')
+    assert page.input_value('#week') == '42'
+    assert page.locator('#freePlot button').nth(5).get_attribute('aria-pressed') == 'true'
+    page.select_option('#signal', 'median')
+    assert page.inner_text('#fixed') == '−487'
+    page.select_option('#group', '1')
+    assert page.inner_text('#flex') == '+22,160'
+    page.select_option('#pack', '6')
+    page.select_option('#lead', '2')
+    page.select_option('#rule', 'lines')
+    page.select_option('#signal', 'km')
+    assert page.inner_text('#fixed') == '−7,031'
+    assert page.input_value('#week') == '42'
+    page.click('#reset')
+    assert page.inner_text('#fixed') == '−311'
+    assert page.input_value('#week') == 'all'
+    with page.expect_download() as sample:
+        page.click('#template')
+    assert len(sample.value.path().read_text().splitlines()) == 101
+    inputs = 'sku,weekly_units\nPRIVATE_UNIT,' + ' '.join(['12']*52)
+    def attach(text):
+        page.set_input_files('#file', {'name': 'history.csv', 'mimeType': 'text/csv', 'buffer': text.encode()})
+    attach(inputs)
+    page.wait_for_selector('#info:has-text("Local file")')
+    assert page.is_disabled('#group')
+    assert '192 recorded units' in page.inner_text('#info')
+    assert page.inner_text('#fixed') == '0'
+    with page.expect_download() as csv:
+        page.click('#save')
+    content = csv.value.path().read_text()
+    assert len(content.splitlines()) == 49
+    assert 'PRIVATE_UNIT' not in content and 'local,1,km,restricted' in content
+    attach(inputs.replace('PRIVATE_UNIT','=formula'))
+    page.wait_for_selector('#alert:has-text("retained")')
+    assert 'Local file' in page.inner_text('#info')
+    attach('1'*200001)
+    page.wait_for_selector('#alert:has-text("200 KB")')
+    page.click('#reset')
+    assert page.is_enabled('#group')
+    assert page.locator('#group option[value=local]').count() == 0
+    assert page.inner_text('#flex') == '+32,879'
+    assert page.evaluate('document.documentElement.scrollWidth') <= width
+    assert not errors, errors
+
+
 if __name__ == '__main__':
     host = partial(SimpleHTTPRequestHandler, directory='web')
     with ThreadingHTTPServer(('127.0.0.1', 0), host) as http:
@@ -95,6 +152,9 @@ if __name__ == '__main__':
                 for width, height in [(390, 844), (1366, 900)]:
                     page = browser.new_page(viewport={'width': width, 'height': height})
                     exercise(page, width)
+                    page.goto(f'http://127.0.0.1:{http.server_port}/')
+                    page.click('a[href="shelf.html"]')
+                    check_shelf(page, width)
                     page.close()
                     print(f'Passed {width} × {height}')
                 browser.close()

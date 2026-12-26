@@ -21,3 +21,6 @@ inventory.csv
 *.parquet
 *.csv.tmp
 /StockLoom-Receiving.html
+
+/StockLoom-Shelf.html
+/StockLoom-Tradeoffs.html

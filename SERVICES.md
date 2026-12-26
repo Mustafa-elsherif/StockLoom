@@ -21,3 +21,9 @@ The public software is free under MIT. The fee covers integration, testing and h
 ## Optional receiving-capacity review
 
 For a scoping conversation, describe the order unit, the receiving limit and which matters more to your team, total units or the number of items in short supply. A pilot can compare existing cutback rules against anonymized weekly sales and document the weeks where the proposed rule does worse. Use the public request link above only for non-sensitive scope. No orders are placed and no outcome is guaranteed.
+
+## Sales history audit
+
+An optional pilot for a retailer that tracks sales but cannot reliably count missed requests. Compare a sales-only plan, a simple median and a censored estimate twice, once with the normal receiving limit and once under the original dispatch schedule. Report changes in delivered units, coverage, unfilled lines, weekly inventory and weeks where the estimate loses. Flag unmatched receipts before interpreting results.
+
+To discuss feasibility, share only the approximate number of products, history length and whether arrival records exist. A pilot would need a separately agreed scope and data handling plan. Imported histories, commercial terms and contact details do not belong in public issues.

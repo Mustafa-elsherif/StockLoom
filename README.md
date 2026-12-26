@@ -1,5 +1,31 @@
 # StockLoom
 
+StockLoom helps a retail team review weekly replenishment, test a receiving limit and measure how a stockout can distort the next order. All three browser tools run locally in the tab. A read-only MCP server supports inventory review.
+
+[Replenishment planner](https://mustafa-elsherif.github.io/StockLoom/) · [Receiving limits](https://mustafa-elsherif.github.io/StockLoom/intake.html) · [Empty shelf test](https://mustafa-elsherif.github.io/StockLoom/shelf.html) · [Security](SECURITY.md) · [Pilot scope](SERVICES.md)
+
+## The empty shelf test
+
+A demand estimate can look better simply because the store accepts more goods. This simulator runs a second comparison with each shipment capped at the original sales-only order. It carries unsold inventory forward, keeps track of incoming cases and exposes the weeks that drive the result.
+
+![The same demand signal with flexible receipts and a matched weekly dispatch schedule](docs/shelf.jpg)
+
+At one week of lead time, 12 units per case, proportional cuts and 100% of historical truck volume, the reference study spans 500 products and 16 scored weeks. The same 873,651 recorded units appear in every comparison.
+
+| Policy | Units received | Units filled | Ending stock |
+| --- | ---: | ---: | ---: |
+| Sales only | 605,796 | 606,682 | 31,206 |
+| Kaplan–Meier estimate at the same truck capacity | 655,332 | 639,561 | 47,863 |
+| Kaplan–Meier estimate with the sales-only dispatch limits | 605,796 | 606,371 | 31,517 |
+
+**The apparent gain of 32,879 filled units became a loss of 311 when weekly shipments matched.** Across 675 catalog settings, the estimator won 308, lost 360 and tied 7 on matched deliveries. These are overlapping simulations on a single retailer. They cannot establish real demand or economic savings.
+
+[Study, data and limitations](docs/STOCKFLOW.md) · [Flexible results](web/stockflow.csv) · [Controlled results](web/dispatch.csv) · [Simulator](web/stockflow.mjs)
+
+Try ranks 1–100, two weeks of transit, six units per case, full lines and 100% capacity. Select a bar to inspect one week's flow. The matched estimate loses 7,031 units over the full horizon in this setting.
+
+For a portable copy, run `python build_shelf.py` and open `StockLoom-Shelf.html`. The study accepts a separate history-only template with columns `sku,weekly_units`. Use 52 weekly quantities per product, up to 200 products and 200 KB. A current stock level would reveal information from the end of the replay. Leave it out. The export has three paths × 16 weeks and omits product identifiers.
+
 ## Receiving limits
 
 [Open the receiving desk](https://mustafa-elsherif.github.io/StockLoom/intake.html) · [Study and limits](docs/INTAKE.md) · [Weekly results](web/coverage-weeks.csv)
@@ -21,7 +47,9 @@ Try week 39 at 50% capacity. Switch goals, watch the selected week stay fixed an
 
 [Benchmark](web/results.json) · [Security](SECURITY.md)
 
-An inventory review tool for weekly sales histories. Compare five forecasters, choose a replenishment horizon and export a suggested order sheet for human review.
+## Replenishment planner
+
+Compare five forecasters, choose a replenishment horizon and export a suggested order sheet for human review.
 
 Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only weekly quantities by stock code are included. Sample inventory levels are simulated. Code by Mustafa ElSherif under MIT.
 
@@ -41,7 +69,7 @@ Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33),
 
 For example, call `receiving_plan` with `{"capacity":1000,"objective":"lines","limit":0}`. Use `units` to prioritize volume or `lines` to prioritize whole weekly item requirements. The limit controls the number of changed SKUs returned, from 0 to 50. It does not affect the allocation. The response omits on-hand quantities and histories. Item IDs and quantities are still business data. Only opt into details with permission.
 
-## Bring weekly sales
+## Bring weekly sales to the planner and receiving desk
 
 Download the [template](web/example.csv). Use the exact header. Each item needs 32–104 weekly quantities separated by spaces, oldest first. Include zero for a known zero-sales week. Resolve missing records before importing. Use non-negative integer counts and compact alphanumeric stock codes. Maximum size is 2 MB or 1,000 rows. No customer fields are needed.
 
@@ -73,7 +101,7 @@ The [pipeline](prepare.py) reads 541,909 records, keeps 498,251 qualifying lines
 Python 3.12, Node.js 24. Use a fresh virtual environment.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r warehouse/requirements.txt
 python prepare.py
 node evaluate.mjs
 node --test
