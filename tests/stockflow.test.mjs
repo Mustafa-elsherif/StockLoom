@@ -114,3 +114,21 @@ test('reject bad codes, quantity ranges, duplicate products and invalid options 
     assert.throws(()=>simulate([item()],{...settings,...bad},'km'));
   assert.throws(()=>simulate([item()],settings,'impute'));
 });
+
+test('sales dispatch schedule is causal, shared by week, and never forces unrequested cases',async()=>{
+  const {compareSignals}=await import('../web/stockflow.mjs');
+  const data=records.slice(0,20);
+  const reference=compareSignals(data,settings,true,true);
+  const other=compareSignals(data.map(({sku,y})=>({sku,y:y.slice(0,42).concat(Array(10).fill(4000))})),settings,true,true);
+  for(const s of signals){
+    for(const [i,w] of reference[s].weeks.entries()){
+      assert.ok(w.ordered<=reference.sales.weeks[i].ordered && w.received<=reference.sales.weeks[i].received);
+      if(i<=6) assert.deepEqual(w.rows.map(r=>r.ordered),other[s].weeks[i].rows.map(r=>r.ordered));
+    }
+  }
+  for(const caps of [[12],Array(16).fill(-12),Array(16).fill(1),Array(16).fill(12),Array(16)])
+    assert.throws(()=>simulate([item()],settings,'km',false,caps),/dispatch caps/);
+  const zero=simulate([item()],settings,'km',false,Array(16).fill(0));
+  assert.equal(zero.totals.ordered,0);
+  assert.equal(zero.totals.received,zero.totals.inTransit);
+});

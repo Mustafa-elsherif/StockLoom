@@ -72,7 +72,7 @@ function record(item,signal,filled,actual) {
 
 const counters=['ordered','received','observed','filled','short','empty','adjusted','abstained','closing'];
 
-export function simulate(records,{lead,pack,percent,rule},signal,trace=false) {
+export function simulate(records,{lead,pack,percent,rule},signal,trace=false,dispatchCaps=null) {
   validateHistory(records);
   if (!delays.includes(lead) || !packs.includes(pack) || !capacities.includes(percent) ||
       !allocationRules.includes(rule) || !signals.includes(signal))
@@ -85,6 +85,10 @@ export function simulate(records,{lead,pack,percent,rule},signal,trace=false) {
             onHand:0,pipeline:Array(lead).fill(0)};
   });
   const capacityCases=Math.floor(base*percent/(32*100*pack));
+  if (dispatchCaps!==null && (!Array.isArray(dispatchCaps) || dispatchCaps.length!==16 ||
+      Array.from(dispatchCaps).some((n,i)=>!Number.isSafeInteger(n) || n<0 || n%pack ||
+        n>capacityCases*pack || (i+lead>=16 && n!==0))))
+    throw Error('Invalid weekly dispatch caps.');
   const weeks=[];
   for (let t=32;t<52;t++) {
     const warm=t<36;
@@ -101,7 +105,8 @@ export function simulate(records,{lead,pack,percent,rule},signal,trace=false) {
     });
     // Do not place orders that cannot arrive by week 52.
     const dispatch=t+lead<52;
-    const plans=dispatch?allocate(state.map(s=>requestCases(s,lead,pack)),capacityCases,
+    const budget=!warm && dispatchCaps!==null?dispatchCaps[t-36]/pack:capacityCases;
+    const plans=dispatch?allocate(state.map(s=>requestCases(s,lead,pack)),budget,
                                  rule==='lines'?'lines':'units').rows:null;
     for (const [i,item] of state.entries()) {
       const {opening,inTransit,arrival}=openings[i];
@@ -138,4 +143,15 @@ export function simulate(records,{lead,pack,percent,rule},signal,trace=false) {
       totals.inTransit+totals.ordered!==totals.received)
     throw Error('Inventory does not balance.');
   return {weeks,totals};
+}
+
+
+// The reference path is autonomous. Its dispatch at t uses only information
+// observed before t. Alternative paths can reserve less, never more.
+export function compareSignals(records,settings,trace=false,restricted=false) {
+  const sales=simulate(records,settings,'sales',trace);
+  const caps=restricted?sales.weeks.map(w=>w.ordered):null;
+  const result={sales};
+  for(const mode of signals.slice(1)) result[mode]=simulate(records,settings,mode,trace,caps);
+  return result;
 }
