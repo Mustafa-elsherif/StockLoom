@@ -3,6 +3,8 @@ import json
 import os
 from pathlib import Path
 import shutil
+from typing import Literal
+from pydantic import StrictInt
 import subprocess
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -42,6 +44,19 @@ def inspect_item(sku: str, weeks: int = 2) -> dict[str, object]:
     if not 1 <= len(sku) <= 40 or weeks not in range(1, 5):
         raise ValueError('Invalid item or horizon')
     return invoke(sku=sku, weeks=weeks)
+
+
+@mcp.tool(annotations=READ)
+def receiving_plan(capacity: StrictInt, objective: Literal['units', 'lines'] = 'units',
+                   limit: StrictInt = 0) -> dict[str, object]:
+    """Compare next-week intake against proportional allocation. Capacity in units.
+    Choose units for volume or lines for complete SKU-week coverage.
+    Returns totals by default. Request up to 50 item differences with explicit consent.
+    Does not place orders or predict realized sales.
+    """
+    if not 0 <= capacity <= 9_999_999_000 or not 0 <= limit <= 50:
+        raise ValueError('Use a nonnegative unit capacity up to 9999999000 and 0–50 items.')
+    return invoke(operation='receiving', capacity=capacity, objective=objective, limit=limit)
 
 
 if __name__ == '__main__':

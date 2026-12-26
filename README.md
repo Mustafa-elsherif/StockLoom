@@ -31,6 +31,9 @@ Data adapted from Daqing Chen, [Online Retail](https://doi.org/10.24432/C5BW33),
 | --- | --- | --- |
 | priority_orders | weeks, percentile, limit | Up to 50 items by proposed quantity |
 | inspect_item | sku, weeks | An item's forecast at the 50th, 80th and 95th residual percentiles |
+| receiving_plan | capacity, objective, limit | One-week intake under an absolute unit cap. Totals only unless item details are requested. |
+
+For example, call `receiving_plan` with `{"capacity":1000,"objective":"lines","limit":0}`. Use `units` to prioritize volume or `lines` to prioritize whole weekly item requirements. The limit controls the number of changed SKUs returned, from 0 to 50. It does not affect the allocation. The response omits on-hand quantities and histories. Item IDs and quantities are still business data. Only opt into details with permission.
 
 ## Bring weekly sales
 
