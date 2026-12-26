@@ -8,7 +8,7 @@ One truck, two goals. Choose whether to cover more units or fill the complete we
 
 At 25% capacity, prioritizing whole lines left **1,262 short item-weeks** against **1,741** under volume priority. The trade-off was 42,199 fewer units covered. These are historical simulations over 100 products and 20 weeks. No predictive model was trained for the receiving desk.
 
-[Does that result extend beyond the bestsellers?](docs/CATALOGS.md) On 400 other products at the same quarter-capacity setting, the full-line rule left 1,074 fewer item-weeks short and covered 26,067 fewer units than volume priority. The products are different, but they share the same retailer and dates.
+[Does that result extend beyond the bestsellers?](docs/CATALOGS.md) On 400 other products at the same quarter-capacity setting, the full-line rule left 1,074 fewer item-weeks short and covered 26,067 fewer units than volume priority. These products share the same retailer and dates. Open **Beyond the top 100** in the desk, choose 50% and inspect the two exceptions in weeks 38 and 45.
 
 Try week 39 at 50% capacity. Switch goals, watch the selected week stay fixed and export the allocation for review. For a standalone copy, run `python build_offline.py StockLoom-Tradeoffs.html`.
 

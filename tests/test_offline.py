@@ -19,4 +19,5 @@ class Offline(unittest.TestCase):
                 subprocess.run(['node','--check','--input-type=commonjs'],input=text,
                                text=True,check=True,capture_output=True)
         self.assertIn('download="coverage-weeks.csv"',page)
+        self.assertIn('download="cross-catalog.csv"',page)
         self.assertNotIn('src="http',page)

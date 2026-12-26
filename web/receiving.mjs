@@ -1,3 +1,4 @@
+import {decodeCatalog,summarizeCatalog} from './catalog.mjs';
 import {parseCSV} from './core.mjs';
 import {replay,allocate} from './intake.mjs';
 const $=id=>document.getElementById(id);
@@ -131,3 +132,33 @@ async function init(){
   $('file').disabled=$('reset').disabled=$('share').disabled=$('objective').disabled=$('find').disabled=false;
 }
 init().catch(()=>{$('error').textContent='Could not load the sample. Reload over HTTP.'});
+
+
+async function loadCatalog(){
+  const rows=decodeCatalog(await (await fetch('cross-catalog.csv')).text());
+  function refresh(){
+    const result=summarizeCatalog(rows,Number($('rank').value),Number($('catalogShare').value));
+    const {methods,wins,losses,ties,capacity,active,sold}=result;
+    $('exposure').textContent=fmt(active)+' item-weeks with sales · '+fmt(sold)+' units sold · '+
+      fmt(capacity)+' units received per method.';
+    $('outside').replaceChildren();
+    for(const {label,matched,short} of methods){
+      const tr=node($('outside'),'tr','');
+      for(const value of [label,fmt(matched),fmt(short)])node(tr,'td',value);
+    }
+    const comparisons=wins+losses.length+ties;
+    $('outcome').textContent=ties===comparisons?
+      'Both rules left the same number of items short in all '+ties+' comparisons.':
+      'Full lines beat volume priority on shortages in '+wins+' of '+comparisons+
+      ' weekly comparisons. Losses '+losses.length+' · Ties '+ties+'.';
+    $('setbacks').replaceChildren();
+    for(const {first,week,short} of losses){
+      node($('setbacks'),'li','Week '+week+', ranks '+fmt(first)+'–'+fmt(first+99)+
+        ' · '+fmt(short[1])+' short with full lines vs. '+fmt(short[0])+' with volume.');
+    }
+  }
+  $('rank').onchange=$('catalogShare').onchange=refresh;
+  refresh();
+  $('rank').disabled=$('catalogShare').disabled=false;
+}
+loadCatalog().catch(()=>{$('exposure').textContent='Study unavailable. The main planner works independently.'});

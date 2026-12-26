@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import html
+import json
 from pathlib import Path
 import sys
 
@@ -36,6 +37,8 @@ def package():
     if fetch not in ui:
         raise RuntimeError("Check the sample loader before packaging")
     ui = ui.replace(fetch, f"({sample}).sales")
+    ui = ui.replace("await (await fetch('cross-catalog.csv')).text()", json.dumps(read("cross-catalog.csv")))
+    ui = read("catalog.mjs").replace("export ", "") + "\n" + ui
     js = ("'use strict';\nconst parseCSV=(()=>{\n" + core + "\nreturn parseCSV})()\n"
           + intake + "\n" + ui)
     css = read("intake.css").replace("ibm-plex-sans.woff2", data("ibm-plex-sans.woff2", "font/woff2"))
@@ -47,7 +50,7 @@ def package():
     page = page.replace('<script type="module" src="receiving.mjs"></script>', "")
     page = page.replace('src="aisle.jpg"', 'src="' + data("aisle.jpg", "image/jpeg") + '"')
     page = page.replace('href="./"', 'href="https://mustafa-elsherif.github.io/StockLoom/"')
-    for name in ["example.csv", "coverage-weeks.csv"]:
+    for name in ["example.csv", "coverage-weeks.csv", "cross-catalog.csv"]:
         page = page.replace(f'href="{name}" download', f'href="{data(name, "text/csv")}" download="{name}"')
     notices = (WEB.parent / "LICENSE").read_text() + "\n\n" + read("ibm-plex-sans-LICENSE.txt")
     licenses = '<details><summary>Code and typeface licenses</summary><div>' + html.escape(notices).replace("\n", "<br>") + '</div></details>'

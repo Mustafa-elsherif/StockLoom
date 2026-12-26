@@ -63,3 +63,11 @@ summary{font-weight:bold;cursor:pointer}
 #tradeoff td{white-space:normal}
 #total b{overflow-wrap:anywhere}
 @media(max-width:480px){#tradeoff td,#tradeoff th{font-size:16px;padding:9px 5px}}
+#catalog{border-top:1px solid var(--rule);padding:12px 0 0}
+#catalog summary{color:var(--green);padding:6px 0}
+.catalog-options{display:flex;gap:12px;flex-wrap:wrap}
+.catalog-options label{flex:1 1 205px}
+.catalog-options select{font:inherit;font-weight:400;display:block;width:100%;background:white;color:inherit;border:1px solid #859297;padding:9px;margin-top:5px}
+#catalog #outcome{font-weight:bold;margin:14px 0 8px}
+#setbacks{font-size:16px;padding-left:22px;margin:4px 0}
+#setbacks li{margin-bottom:8px}

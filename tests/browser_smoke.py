@@ -36,6 +36,21 @@ def exercise(page, width):
     assert '+320 net lines filled' in page.inner_text('#total')
     assert '312,278' in page.inner_text('#comparison')
     assert '887' in page.inner_text('#comparison')
+    page.click('#catalog summary')
+    page.wait_for_selector('#rank:enabled')
+    assert '3,612' in page.inner_text('#outside')
+    page.select_option('#catalogShare','50')
+    assert page.locator('#setbacks li').count() == 2
+    page.select_option('#rank','101')
+    assert 'Week 45' in page.inner_text('#setbacks')
+    assert 'Week 38' not in page.inner_text('#setbacks')
+    assert 'Week 39' in page.inner_text('#week')
+    assert '+320 net lines filled' in page.inner_text('#total')
+    assert page.evaluate('document.documentElement.scrollWidth') <= width
+    with page.expect_download() as results:
+        page.click('a[href="cross-catalog.csv"]')
+    assert len(results.value.path().read_text().splitlines()) == 401
+    page.click('#catalog summary')
     page.locator('#share').press('End')
     assert '20 ties' in page.inner_text('#total')
     page.fill('#find','NOTPRESENT')
