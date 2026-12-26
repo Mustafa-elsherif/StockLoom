@@ -1,5 +1,14 @@
 # StockLoom
 
+## Receiving limits
+
+[Open the receiving desk](https://mustafa-elsherif.github.io/StockLoom/intake.html) · [Study and limits](docs/INTAKE.md) · [Weekly results](web/intake-weeks.csv)
+
+Compare two ways to trim an order when the shipment will not fit. At half of requested units, the priority rule covered 12,874 more historical sale units than proportional allocation over 20 weekly replays, with two losing weeks. At a quarter, it left 56 more item-weeks short. Try week 39 before using your own local CSV.
+
+![StockLoom receiving desk with equal-capacity comparisons](docs/intake.jpg)
+
+
 [DuckDB warehouse and 10M-row scale check](warehouse/README.md)
 
 [Open demo](https://mustafa-elsherif.github.io/StockLoom/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/StockLoom/releases) · [Tests](https://github.com/Mustafa-elsherif/StockLoom/actions)

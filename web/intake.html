@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StockLoom · Receiving limits</title>
+<link rel="stylesheet" href="intake.css">
+<script type="module" src="receiving.mjs"></script>
+</head><body>
+<header><a href="./">StockLoom</a><span>Receiving desk</span><a href="#method">How it works ↓</a></header>
+<main>
+<div class="spine">
+<figure><img src="aisle.jpg" alt="Rows of storage racks at V&A East Storehouse">
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Storage_racking_at_V%26A_East_Storehouse.jpg">V&amp;A East Storehouse · 14GTR</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure>
+<h1>Which units get in?</h1>
+<p>There’s less room than the teams requested. Test which orders to trim before the next delivery.</p>
+<label for="share">Receiving capacity <output id="value">50%</output></label>
+<input id="share" type="range" min="0" max="100" value="50" step="5">
+<p id="units"></p>
+<label for="file">Try your own sales history</label>
+<input type="file" id="file" accept=".csv,text/csv">
+<div class="tools"><a href="example.csv" download>CSV template</a><button id="reset">Restore demo</button></div>
+<p id="error" role="alert"></p>
+</div>
+<div class="desk">
+<section id="replay">
+<h2>Weekly comparison</h2>
+<p>Each bar shows the difference in sales units covered. Choose a week to inspect the orders.</p>
+<div id="total" aria-live="polite"></div>
+<div class="legend"><span>Priority ahead</span><span>Proportional ahead</span></div>
+<div id="timeline" role="group" aria-label="Weeks 33 through 52"></div>
+<div id="tradeoff"></div>
+</section>
+<section>
+<div class="tools"><h2 id="week">Calculating…</h2><button id="export" disabled>Save allocation ↓</button></div>
+<p id="result" role="status"></p>
+<label for="find">Find SKU</label>
+<input type="search" id="find" placeholder="Search all items" maxlength="40">
+<div class="scroll" tabindex="0" role="region" aria-label="Order comparison">
+<table><thead><tr><th>SKU</th><th>Stock</th><th>Request</th><th>Priority</th><th>Pro rata</th><th id="actual">Sold</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p id="count"></p>
+</section>
+</div>
+</main>
+<details id="method" open><summary>How to read this experiment</summary>
+<p>Each item requests the seventh smallest of its last eight weekly sales totals, less opening stock, floored at zero. Priority assigns each next unit where it would have covered a sale most often. The alternative scales requests proportionally. Both use the same total capacity, measured in units of equal size.</p>
+<p>Weeks 33–52 start independently with zero opening stock. The simulator has no carryover, prices, supplier delays or lost-sales records. Recorded orders only approximate demand. These comparisons cannot measure revenue or real operational savings. The photograph illustrates storage and is unrelated to the retailer.</p>
+<p>Local files use your stock and most recent eight weeks. Use the planner’s format with 32–104 weeks per SKU. Exports include all rows. Files stay in memory on this device. No purchasing action is available.</p>
+</details>
+<footer>Mustafa ElSherif · <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail, D. Chen</a> · weekly totals adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="intake-weeks.csv" download>Weekly comparison CSV</a></footer>
+</body></html>

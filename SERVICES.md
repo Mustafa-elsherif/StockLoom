@@ -17,3 +17,7 @@ One catalog, weekly sales history, current stock and a replenishment horizon. Sh
 Includes decision support only. Automated orders, ERP write access, accounting and guaranteed savings are excluded.
 
 The public software is free under MIT. The fee covers integration, testing and handover. GitHub issues are public. Never post customer records, contact information, credentials or attachments.
+
+## Optional receiving-capacity review
+
+For a scoping conversation, describe the order unit, the receiving limit and which matters more to your team, total units or the number of items in short supply. A pilot can compare existing cutback rules against anonymized weekly sales and document the weeks where the proposed rule does worse. Use the public request link above only for non-sensitive scope. No orders are placed and no outcome is guaranteed.

@@ -20,3 +20,4 @@ inventory.csv
 *.duckdb*
 *.parquet
 *.csv.tmp
+/StockLoom-Receiving.html
