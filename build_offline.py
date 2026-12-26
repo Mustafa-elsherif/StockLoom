@@ -47,7 +47,7 @@ def package():
     page = page.replace('<script type="module" src="receiving.mjs"></script>', "")
     page = page.replace('src="aisle.jpg"', 'src="' + data("aisle.jpg", "image/jpeg") + '"')
     page = page.replace('href="./"', 'href="https://mustafa-elsherif.github.io/StockLoom/"')
-    for name in ["example.csv", "intake-weeks.csv"]:
+    for name in ["example.csv", "coverage-weeks.csv"]:
         page = page.replace(f'href="{name}" download', f'href="{data(name, "text/csv")}" download="{name}"')
     notices = (WEB.parent / "LICENSE").read_text() + "\n\n" + read("ibm-plex-sans-LICENSE.txt")
     licenses = '<details><summary>Code and typeface licenses</summary><div>' + html.escape(notices).replace("\n", "<br>") + '</div></details>'

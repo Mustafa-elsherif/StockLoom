@@ -2,9 +2,13 @@
 
 ## Receiving limits
 
-[Open the receiving desk](https://mustafa-elsherif.github.io/StockLoom/intake.html) · [Study and limits](docs/INTAKE.md) · [Weekly results](web/intake-weeks.csv)
+[Open the receiving desk](https://mustafa-elsherif.github.io/StockLoom/intake.html) · [Study and limits](docs/INTAKE.md) · [Weekly results](web/coverage-weeks.csv)
 
-Compare two ways to trim an order when the shipment will not fit. At half of requested units, the priority rule covered 12,874 more historical sale units than proportional allocation over 20 weekly replays, with two losing weeks. At a quarter, it left 56 more item-weeks short. Try week 39 before using your own local CSV.
+One truck, two goals. Choose whether to cover more units or fill the complete weekly requirement for more products. Compare both with proportional cuts at the same capacity. Use the built-in replay, import a local CSV or call the read-only MCP tool.
+
+At 25% capacity, prioritizing whole lines left **1,262 short item-weeks** against **1,741** under volume priority. The trade-off was 42,199 fewer units covered. These are historical simulations over 100 products and 20 weeks. No predictive model was trained for the receiving desk.
+
+Try week 39 at 50% capacity. Switch goals, watch the selected week stay fixed and export the allocation for review. For a standalone copy, run `python build_offline.py StockLoom-Tradeoffs.html`.
 
 ![StockLoom receiving desk with equal-capacity comparisons](docs/intake.jpg)
 

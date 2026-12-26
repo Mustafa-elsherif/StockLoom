@@ -31,6 +31,11 @@ def exercise(page, width):
     assert '+12,874' in page.inner_text('#total')
     page.locator('#timeline button').nth(6).click()
     assert '-1,034' in page.inner_text('#result')
+    page.select_option('#objective','lines')
+    assert 'Week 39' in page.inner_text('#week')
+    assert '+320 net lines filled' in page.inner_text('#total')
+    assert '312,278' in page.inner_text('#comparison')
+    assert '887' in page.inner_text('#comparison')
     page.locator('#share').press('End')
     assert '20 ties' in page.inner_text('#total')
     page.fill('#find','NOTPRESENT')
@@ -51,6 +56,10 @@ def exercise(page, width):
     upload('LOCAL')
     page.wait_for_selector('#rows td:has-text("LOCAL")')
     assert page.is_hidden('#replay')
+    page.select_option('#objective','lines')
+    with page.expect_download() as source:
+        page.click('#export')
+    assert source.value.path().read_text().strip().endswith(',local,lines')
     assert page.locator('#rows td').all_text_contents()==['LOCAL','1','3','1','1']
     upload('=FORMULA')
     page.wait_for_selector('#error:has-text("retained")')

@@ -13,6 +13,12 @@
 <figcaption><a href="https://commons.wikimedia.org/wiki/File:Storage_racking_at_V%26A_East_Storehouse.jpg">V&amp;A East Storehouse · 14GTR</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure>
 <h1>Which units get in?</h1>
 <p>There’s less room than the teams requested. Test which orders to trim before the next delivery.</p>
+<label for="objective">What should take priority?</label>
+<select id="objective">
+<option value="units">Cover more units</option>
+<option value="lines">Fill more item lines</option>
+</select>
+<p id="description"></p>
 <label for="share">Receiving capacity <output id="value">50%</output></label>
 <input id="share" type="range" min="0" max="100" value="50" step="5">
 <p id="units"></p>
@@ -24,11 +30,17 @@
 <div class="desk">
 <section id="replay">
 <h2>Weekly comparison</h2>
-<p>Each bar shows the difference in sales units covered. Choose a week to inspect the orders.</p>
+<p id="explanation"></p>
 <div id="total" aria-live="polite"></div>
 <div class="legend"><span>Priority ahead</span><span>Proportional ahead</span></div>
 <div id="timeline" role="group" aria-label="Weeks 33 through 52"></div>
-<div id="tradeoff"></div>
+<div id="tradeoff">
+<table aria-label="Observed results across 20 weeks">
+<thead><tr><th>Method</th><th>Units covered</th><th>Short lines</th></tr></thead>
+<tbody id="comparison"></tbody>
+</table>
+<p>Short lines count weeks when an item falls short of observed sales. Lower is better. Each method receives the same number of units.</p>
+</div>
 </section>
 <section>
 <div class="tools"><h2 id="week">Calculating…</h2><button id="export" disabled>Save allocation ↓</button></div>
@@ -43,9 +55,9 @@
 </div>
 </main>
 <details id="method" open><summary>How to read this experiment</summary>
-<p>Each item requests the seventh smallest of its last eight weekly sales totals, less opening stock, floored at zero. Priority assigns each next unit where it would have covered a sale most often. The alternative scales requests proportionally. Both use the same total capacity, measured in units of equal size.</p>
+<p>Each item requests the seventh smallest of its last eight weekly sales totals, less opening stock, floored at zero. The volume rule assigns the next unit where it would have covered a sale most often. The line rule uses dynamic programming to cover as many complete item-weeks as possible in the same eight-week history, then assigns leftover space by volume. Neither guarantees future coverage. The alternative scales requests proportionally. All use the same total capacity, measured in units of equal size.</p>
 <p>Weeks 33–52 start independently with zero opening stock. The simulator has no carryover, prices, supplier delays or lost-sales records. Recorded orders only approximate demand. These comparisons cannot measure revenue or real operational savings. The photograph illustrates storage and is unrelated to the retailer.</p>
 <p>Local files use your stock and most recent eight weeks. Use the planner’s format with 32–104 weeks per SKU. Exports include all rows. Files stay in memory on this device. No purchasing action is available.</p>
 </details>
-<footer>Mustafa ElSherif · <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail, D. Chen</a> · weekly totals adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="intake-weeks.csv" download>Weekly comparison CSV</a></footer>
+<footer>Mustafa ElSherif · <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail, D. Chen</a> · weekly totals adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="coverage-weeks.csv" download>Weekly comparison CSV</a></footer>
 </body></html>

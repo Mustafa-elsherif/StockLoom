@@ -53,3 +53,13 @@ summary{font-weight:bold;cursor:pointer}
 :focus-visible{outline:3px solid #da7800;outline-offset:2px}
 @media(max-width:980px){main{grid-template-columns:35% 1fr;gap:3%}.spine{padding:16px}figure{margin:-16px -16px 0}figcaption{margin:9px 16px 0}}
 @media(max-width:760px){main{display:block;padding-block:16px}.desk{margin-top:24px}header span{display:none}header a:last-child{font-size:16px}img{height:155px}body{font-size:17px}h1{margin-top:15px}.tools{gap:10px}#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:1px}#timeline button{font-size:15px;height:148px;background:linear-gradient(transparent 59px,#798689 59px 61px,transparent 61px)}#timeline svg{height:120px}#units{padding-bottom:12px;margin-bottom:12px}}
+
+#objective{background:white;color:var(--ink);width:100%;font:inherit;border:0;padding:10px;margin-top:8px}
+#description,#tradeoff p{font-size:16px;margin:8px 0 16px}
+#description{color:#e7ede9}
+#tradeoff{border-top:0}
+#comparison tr[aria-current=true]{background:#fce1b1}
+#tradeoff th{position:static;white-space:normal}
+#tradeoff td{white-space:normal}
+#total b{overflow-wrap:anywhere}
+@media(max-width:480px){#tradeoff td,#tradeoff th{font-size:16px;padding:9px 5px}}
